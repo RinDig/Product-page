@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduba - Computational Orchestration Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d2d2d;
+            background: #f5f3f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fefefe;
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            background: #f5f3f0;
+            color: #2d2d2d;
+            padding: 60px 40px;
+            text-align: left;
+            position: relative;
+            border-bottom: 1px solid #e0ded8;
+        }
+
+        .header-content {
+            max-width: 900px;
+        }
+
+        .logo {
+            font-size: 1.2em;
+            font-weight: 400;
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            color: #2d2d2d;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #2d2d2d;
+        }
+
+        h1 .highlight {
+            color: #ff6b5a;
+            font-style: italic;
+        }
+
+        h1 .regular {
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: #888;
+            font-style: italic;
+        }
+
+        .services-grid {
+            padding: 60px 40px;
+            display: grid;
+            gap: 40px;
+        }
+
+        .service-category {
+            background: white;
+            border: 1px solid #e8e6e3;
+            border-radius: 3px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-category:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .category-header {
+            padding: 25px 30px;
+            background: #fafaf8;
+            border-bottom: 1px solid #e8e6e3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-icon {
+            font-size: 1.3em;
+            opacity: 0.8;
+        }
+
+        .category-name {
+            font-size: 1.3em;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .price-range {
+            background: #ff6b5a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            font-weight: 400;
+        }
+
+        .category-description {
+            padding: 20px 30px;
+            font-style: italic;
+            color: #666;
+            background: #fefefe;
+            border-bottom: 1px solid #f0eeeb;
+            font-size: 0.95em;
+        }
+
+        .service-options {
+            padding: 30px;
+            background: white;
+        }
+
+        .service-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #f0eeeb;
+        }
+
+        .service-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+            letter-spacing: 0.3px;
+        }
+
+        .service-duration {
+            display: inline-block;
+            background: #f5f3f0;
+            color: #666;
+            padding: 3px 10px;
+            border-radius: 2px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-style: italic;
+        }
+
+        .service-description {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .domain-note {
+            margin-top: 20px;
+            padding: 12px 15px;
+            background: #f5f3f0;
+            border-left: 3px solid #ff6b5a;
+            border-radius: 2px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .domain-note strong {
+            color: #2d2d2d;
+            font-weight: 600;
+        }
+
+        .value-props {
+            background: #fafaf8;
+            padding: 60px 40px;
+            margin: 0;
+            border-top: 1px solid #e8e6e3;
+        }
+
+        .value-props h2 {
+            color: #2d2d2d;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 300;
+            font-size: 2em;
+            font-style: italic;
+        }
+
+        .value-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .value-icon {
+            color: #ff6b5a;
+            font-size: 1.1em;
+            margin-top: 2px;
+        }
+
+        .value-text {
+            flex: 1;
+        }
+
+        .value-title {
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .value-desc {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+            background: white;
+            border-top: 1px solid #e8e6e3;
+        }
+
+        .cta-text {
+            font-size: 1.8em;
+            margin-bottom: 35px;
+            font-style: italic;
+            font-weight: 300;
+            color: #2d2d2d;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 15px 35px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+        }
+
+        .cta-primary {
+            background: #ff6b5a;
+            color: white;
+        }
+
+        .cta-primary:hover {
+            background: #ff5543;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 90, 0.3);
+        }
+
+        .cta-secondary {
+            background: white;
+            color: #2d2d2d;
+            border: 1px solid #e8e6e3;
+        }
+
+        .cta-secondary:hover {
+            background: #f5f3f0;
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e8e6e3;
+            background: white;
+            color: #2d2d2d;
+        }
+
+        .nav-button:hover {
+            background: #f5f3f0;
+        }
+
+        .nav-button.primary {
+            background: #ff6b5a;
+            color: white;
+            border-color: #ff6b5a;
+        }
+
+        .nav-button.primary:hover {
+            background: #ff5543;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .tagline {
+                font-size: 1.1em;
+            }
+            
+            .services-grid {
+                padding: 40px 20px;
+            }
+            
+            .value-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                position: static;
+                margin-top: 30px;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+             <div class="header-content">
+                <div class="logo">EDUBA</div>
+                <h1>
+                    <span class="highlight">Expert first,</span> <span class="regular">real time</span><br>
+                    <span class="regular">Orchestration environments</span><br>
+                    <span class="regular">Shaped by you.</span>
+                </h1>
+                <div class="tagline">Computational Orchestration Services</div>
+                <div class="subtitle">"When answers are cheap, questions become valuable"</div>
+            </div>
+        </header>
+
+        <div class="services-grid">
+            <!-- Speaking & Advisory -->
+            <div class="service-category">
+                <div class="category-header">
+                    <div class="category-title">
+                        <span class="category-icon">🎤</span>
+                        <span class="category-name">Speaking & Advisory</span>
+                    </div>
+                    <span class="price-range">$2K - $20K</span>
+                </div>
+                <div class="category-description">
+                    Your personal expertise delivered - from mindset shifts to strategic clarity
+                </div>
+                <div class="service-options">
+                    <div class="service-item">
+                        <div class="service-name">
+                            Keynotes
+                            <span class="service-duration">1-2 hours</span>
+                        </div>
+                        <div class="service-description">
+                            Transform how your organization thinks about AI. Topics include "Beyond the Hype: The Real AI Opportunity" and "When Answers are Cheap, Questions Become Valuable"
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Executive Briefings
+                            <span class="service-duration">Half-day</span>
+                        </div>
+                        <div class="service-description">
+                            Private sessions for leadership teams. Cut through vendor noise to understand what AI can and can't do for your specific context.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Monthly Advisory
+                            <span class="service-duration">Ongoing</span>
+                        </div>
+                        <div class="service-description">
+                            On-call strategic guidance for navigating AI decisions. Perfect for organizations that need a trusted technical advisor without a full-time hire.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Academic Partnerships
+                            <span class="service-duration">Variable</span>
+                        </div>
+                        <div class="service-description">
+                            Research collaborations leveraging our Edinburgh connections and academic rigor for institutional advancement.
+                        </div>
+                    </div>
+                    <div class="domain-note">
+                        <strong>Jake's Domain:</strong> Personal, high-impact, relationship-building engagements
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Workshops -->
+            <div class="service-category">
+                <div class="category-header">
+                    <div class="category-title">
+                        <span class="category-icon">🔧</span>
+                        <span class="category-name">Technical Workshops</span>
+                    </div>
+                    <span class="price-range">$10K - $50K</span>
+                </div>
+                <div class="category-description">
+                    Hands-on capability building - move from awareness to actual ability
+                </div>
+                <div class="service-options">
+                    <div class="service-item">
+                        <div class="service-name">
+                            AI Literacy → AI Capability
+                            <span class="service-duration">2 days</span>
+                        </div>
+                        <div class="service-description">
+                            Move your team beyond ChatGPT to true orchestration. Learn when to use AI vs traditional code, how to build pipelines, and where humans remain essential.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Pipeline Design Sprint
+                            <span class="service-duration">1 week</span>
+                        </div>
+                        <div class="service-description">
+                            Build your first production-ready AI pipeline. Your team learns by doing, creating a real solution to a real problem.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Ethics & Governance Framework
+                            <span class="service-duration">3 days</span>
+                        </div>
+                        <div class="service-description">
+                            Based on cutting-edge research from Edinburgh. Establish AI governance that actually works, not checkbox compliance.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Build vs Buy vs Orchestrate
+                            <span class="service-duration">1 day</span>
+                        </div>
+                        <div class="service-description">
+                            Technical decision framework for your leadership. Understand when to build custom, when to buy solutions, and when to orchestrate existing tools.
+                        </div>
+                    </div>
+                    <div class="domain-note">
+                        <strong>Scalable Delivery:</strong> Led by Jake or trained PhD associates from our network
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapid Prototyping -->
+            <div class="service-category">
+                <div class="category-header">
+                    <div class="category-title">
+                        <span class="category-icon">🚀</span>
+                        <span class="category-name">Rapid Prototyping</span>
+                    </div>
+                    <span class="price-range">$20K - $100K</span>
+                </div>
+                <div class="category-description">
+                    Proving what's possible - working systems, not slideware
+                </div>
+                <div class="service-options">
+                    <div class="service-item">
+                        <div class="service-name">
+                            1-Month POC
+                            <span class="service-duration">4 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            Like our successful British Council pipeline. We build a working proof-of-concept that demonstrates real value, not just potential.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Multi-Model Orchestration
+                            <span class="service-duration">2-4 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            Show why one AI isn't enough. We build systems that coordinate multiple AI models for validation, comparison, and enhanced capability.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Ethics Engine Implementation
+                            <span class="service-duration">3-6 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            Deploy our proprietary system to test your AI for bias, alignment, and ethical considerations. Based on peer-reviewed research.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Custom Agentic Flows
+                            <span class="service-duration">4-8 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            Beyond no-code solutions. We build sophisticated agent systems that handle complex, multi-step processes with human oversight.
+                        </div>
+                    </div>
+                    <div class="domain-note">
+                        <strong>Team Effort:</strong> David & Kay handle development, Jake provides strategy and architecture
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Programs -->
+            <div class="service-category">
+                <div class="category-header">
+                    <div class="category-title">
+                        <span class="category-icon">🎯</span>
+                        <span class="category-name">Strategic Programs</span>
+                    </div>
+                    <span class="price-range">Custom Pricing</span>
+                </div>
+                <div class="category-description">
+                    Deeper engagements for transformation at scale
+                </div>
+                <div class="service-options">
+                    <div class="service-item">
+                        <div class="service-name">
+                            6-Week Corporate Program
+                            <span class="service-duration">6 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            Complete transformation journey. From AI anxiety to AI advantage with full workforce buy-in. Delivered through our enterprise partner.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Government Advisory
+                            <span class="service-duration">Ongoing</span>
+                        </div>
+                        <div class="service-description">
+                            Direct engagement with UK government bodies and EU institutions. Policy guidance, technical assessment, and strategic planning.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Academic Institution Partnerships
+                            <span class="service-duration">Semester/Year</span>
+                        </div>
+                        <div class="service-description">
+                            Comprehensive programs for universities. Curriculum development, faculty training, and student capability building.
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-name">
+                            Startup Technical Diligence
+                            <span class="service-duration">2-4 weeks</span>
+                        </div>
+                        <div class="service-description">
+                            VCs and PE firms need our expertise to evaluate AI claims. We separate hype from reality in technical due diligence.
+                        </div>
+                    </div>
+                    <div class="domain-note">
+                        <strong>Flexible Delivery:</strong> Direct or through strategic partnerships depending on scope
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="value-props">
+            <h2>What Makes Us Different</h2>
+            <div class="value-list">
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">Scale Flexibility</div>
+                        <div class="value-desc">From $2K talks to $100K builds - we meet you where you are</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">Truth Telling</div>
+                        <div class="value-desc">We'll tell you when NOT to use AI - rare in this hype cycle</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">Academic Grounding</div>
+                        <div class="value-desc">Research-backed approaches from University of Edinburgh</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">Actually Building</div>
+                        <div class="value-desc">Real software, real pipelines, real results - not just PDFs</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">Teaching to Fish</div>
+                        <div class="value-desc">Building your capability, not creating dependency</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <span class="value-icon">✓</span>
+                    <div class="value-text">
+                        <div class="value-title">95% Problem Solvers</div>
+                        <div class="value-desc">We know why AI initiatives fail and how to be in the 5% that succeed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
